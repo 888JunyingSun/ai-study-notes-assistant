@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 学习笔记整理助手</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="container">
+      <h1>AI 学习笔记整理助手</h1>
+
+      <div class="intro">
+        输入你的课堂笔记，AI 会帮你整理为摘要、知识点和复习问题。
+        你也可以继续提出修改要求，例如“更简短”“改成表格”“适合考试复习”。
+      </div>
+
+      <div class="card">
+        <label for="apiKey">阿里云百炼 API Key：</label>
+        <input
+          type="password"
+          id="apiKey"
+          placeholder="请输入你的阿里云百炼 API Key"
+        >
+        <p class="tip">
+          注意：API Key 只在当前网页中使用，不要写进代码，不要上传到 GitHub。
+        </p>
+      </div>
+
+      <div class="card">
+        <label for="userInput">输入课堂笔记或修改要求：</label>
+        <textarea
+          id="userInput"
+          placeholder="例如：机器学习是一种让计算机从数据中学习规律的方法，常见任务包括分类、回归、聚类等。"
+        ></textarea>
+
+        <div class="btn-row">
+          <button id="generateBtn">生成整理结果</button>
+          <button id="clearBtn" class="gray-btn">清空对话</button>
+        </div>
+      </div>
+
+      <div id="loadingBox" class="loading hidden">
+        AI 正在生成中，请稍等……
+      </div>
+
+      <div id="errorBox" class="error hidden"></div>
+
+      <div class="card">
+        <h2>AI 回复：</h2>
+        <div id="chatBox" class="chat-box">
+          <p class="empty-text">暂无回复，请先输入课堂笔记。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
